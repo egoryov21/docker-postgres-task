@@ -1,0 +1,16 @@
+﻿services:
+  db:
+    image: postgres:16
+    container_name: vorobiev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vorobiev
+      POSTGRES_PASSWORD: vorobiev123
+      POSTGRES_DB: vorobiev_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - vorobiev_pgdata:/var/lib/postgresql/data
+
+volumes:
+  vorobiev_pgdata:

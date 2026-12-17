@@ -1,0 +1,16 @@
+﻿DOCKER PS:
+NAMES      IMAGE         STATUS         PORTS
+vorobiev   postgres:16   Up 3 minutes   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+
+DOCKER LOGS (tail):
+docker : 2026-12-17 21:56:41.392 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+строка:4 знак:9
++ $log = (docker logs --tail 5 vorobiev 2>&1 | Out-String).Trim()
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-12-17 21:5...0.0", port 5432:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-12-17 21:56:41.392 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-17 21:56:41.404 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-17 21:56:41.420 UTC [64] LOG:  database system was shut down at 2026-12-17 21:56:41 UTC
+2026-12-17 21:56:41.433 UTC [1] LOG:  database system is ready to accept connections
